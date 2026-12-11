@@ -165,28 +165,60 @@ One-Hot Encoding 产生的 0/1 特征保持不变。
 
 ## 4. 文件使用说明（File Usage）
 
-### 4.1 文件结构
+### 4.1 GitHub 文件结构
+
+由于部分 CSV 文件较大，因此分类预处理结果以 ZIP 压缩包的形式上传至 GitHub。
+
+下载 GitHub 仓库后，首先解压：
+
+`classification_preprocessing_output.zip`
+
+确保解压后的文件夹名称为：
+
+`classification_preprocessing_output`
+
+建议保持以下项目结构：
 
 ```text
-Classification/
+Project/
+├── 01_General_Preprocessing.ipynb
+├── cleaned_data.zip
 ├── classification_preprocessing.ipynb
-├── cleaned_data.csv
-├── groups_train.csv
-├── README.md
-├── X_test.csv
-├── X_test_raw.csv
-├── X_train.csv
-├── X_train_raw.csv
-├── y_test.csv
-└── y_train.csv
+├── classification_preprocessing_output.zip
+├── readme_classification_preprocessing.md
+├── LDA.ipynb
+├── Logistic_Regression.ipynb
+│
+└── classification_preprocessing_output/
+    ├── groups_train.csv
+    ├── X_test.csv
+    ├── X_test_raw.csv
+    ├── X_train.csv
+    ├── X_train_raw.csv
+    ├── y_test.csv
+    └── y_train.csv
 ```
+
+其中，LDA.ipynb 和 Logistic_Regression.ipynb 为后续模型训练文件。
+
+模型训练的 Notebook 应放在项目根目录下，并从项目根目录运行。
+
+注意：解压时不要产生重复嵌套的文件夹，确保 CSV 文件直接位于 `classification_preprocessing_output` 文件夹内。
 
 ### 4.2 文件用途
 
 | 文件 | 内容 |
 |---|---|
+| 01_General_Preprocessing.ipynb | 公共数据清洗代码 |
+| cleaned_data.zip | 公共清洗后的数据集压缩包 |
 | classification_preprocessing.ipynb | 完整的分类数据预处理代码 |
-| cleaned_data.csv | 公共清洗后的数据集 |
+| classification_preprocessing_output.zip | 分类预处理结果压缩包 |
+| readme_classification_preprocessing.md | 数据预处理及使用说明 |
+
+分类预处理结果压缩包包含以下七个 CSV 文件：
+
+| 文件 | 内容 |
+|---|---|
 | X_train.csv | 预处理后的训练集特征 |
 | X_test.csv | 预处理后的测试集特征 |
 | y_train.csv | 训练集目标标签 |
@@ -194,23 +226,34 @@ Classification/
 | X_train_raw.csv | 编码和标准化前的训练集特征 |
 | X_test_raw.csv | 编码和标准化前的测试集特征 |
 | groups_train.csv | 训练集对应的订单编号 |
-| README.md | 数据预处理及使用说明 |
 
 ### 4.3 基础模型的数据读取方式（Baseline Model）
 
-将模型训练的 Notebook 与 CSV 文件放在同一个文件夹中。
+解压 `classification_preprocessing_output.zip` 后，从项目根目录运行模型训练 Notebook。
 
-直接使用以下代码读取数据：
+使用以下代码读取数据：
 
 ```python
 import pandas as pd
+from pathlib import Path
 
-X_train = pd.read_csv("X_train.csv")
-X_test = pd.read_csv("X_test.csv")
+# Define relative data path
+data_path = Path("classification_preprocessing_output")
 
-y_train = pd.read_csv("y_train.csv").squeeze("columns")
-y_test = pd.read_csv("y_test.csv").squeeze("columns")
+# Load training and testing features
+X_train = pd.read_csv(data_path / "X_train.csv")
+X_test = pd.read_csv(data_path / "X_test.csv")
 
+# Load target labels
+y_train = pd.read_csv(
+    data_path / "y_train.csv"
+).squeeze("columns")
+
+y_test = pd.read_csv(
+    data_path / "y_test.csv"
+).squeeze("columns")
+
+# Check dataset shape
 print("X_train:", X_train.shape)
 print("X_test:", X_test.shape)
 print("y_train:", y_train.shape)
@@ -226,25 +269,47 @@ y_train: (347439,)
 y_test: (87495,)
 ```
 
-这四个文件已经完成全部基础预处理，可以直接用于 Logistic Regression 的模型训练和测试。
+这四个文件已经完成全部基础预处理，可以直接用于 LDA 和 Logistic Regression 的模型训练和测试。
 
-- `X_train` 和 `y_train` 用于模型训练。
-- `X_test` 用于模型预测。
-- `y_test` 用于比较预测结果与真实标签。
+- `X_train`：用于模型训练的输入特征。
+- `y_train`：用于模型训练的真实标签。
+- `X_test`：用于模型预测的输入特征。
+- `y_test`：用于比较预测结果与真实标签。
 
 不需要重新进行数据划分、One-Hot Encoding 或 Standardization。
+
+这里使用的是相对路径（Relative Path），因此不依赖个人电脑上的具体文件存放位置。
+
+如果实际文件夹名称或存放位置不同，只需要修改 `data_path`，不需要修改后续的数据读取代码。
 
 ### 4.4 模型优化的数据读取方式（Model Enhancement）
 
 如果需要修改预处理方法或进行分组交叉验证，可以额外读取以下文件：
 
 ```python
-X_train_raw = pd.read_csv("X_train_raw.csv")
-X_test_raw = pd.read_csv("X_test_raw.csv")
+X_train_raw = pd.read_csv(
+    data_path / "X_train_raw.csv"
+)
+
+X_test_raw = pd.read_csv(
+    data_path / "X_test_raw.csv"
+)
 
 groups_train = pd.read_csv(
-    "groups_train.csv"
+    data_path / "groups_train.csv"
 ).squeeze("columns")
+
+print("X_train_raw:", X_train_raw.shape)
+print("X_test_raw:", X_test_raw.shape)
+print("groups_train:", groups_train.shape)
+```
+
+预期输出：
+
+```text
+X_train_raw: (347439, 8)
+X_test_raw: (87495, 8)
+groups_train: (347439,)
 ```
 
 各文件的具体用途：
@@ -253,6 +318,8 @@ groups_train = pd.read_csv(
 - `X_test_raw`：用于在确定最终优化方案后，对测试数据应用相同的预处理方法。
 - `groups_train`：用于按照订单编号进行分组交叉验证。
 - `y_train` 和 `y_test`：继续使用原有的目标标签。
+
+原始特征文件尚未进行缺失值填充、One-Hot Encoding 和 Standardization，因此如果使用原始特征重新训练模型，需要重新执行相应的预处理操作。
 
 如果进行交叉验证，可以使用 `GroupKFold` 或 `StratifiedGroupKFold`，避免同一个订单中的商品项同时出现在训练折和验证折中。
 
@@ -263,7 +330,13 @@ groups_train = pd.read_csv(
 如果需要查看或重新运行完整的数据预处理流程，可以使用：
 
 - `classification_preprocessing.ipynb`
-- `cleaned_data.csv`
+- `cleaned_data.zip`
+
+首先将 `cleaned_data.zip` 解压，获得 `cleaned_data.csv`，并将其放在项目根目录下。
+
+然后运行 `classification_preprocessing.ipynb`。
+
+如果重新运行 Notebook 中的数据导出部分，需要确保导出的七个 CSV 文件最终保存在 `classification_preprocessing_output` 文件夹中。
 
 正常进行基础模型训练时，不需要重新运行预处理 Notebook。
 
@@ -296,7 +369,7 @@ groups_train = pd.read_csv(
 
 目前基础预处理保留了这些记录，因为它们可能是真实的批量采购记录，而不一定是错误数据。
 
-如果需要对 Logistic Regression 进行优化，可以考虑以下方向。
+如果需要对 Logistic Regression 或 LDA 进行优化，可以考虑以下方向。
 
 ### 5.2 方法一：Log Transformation（对数转换）
 
@@ -368,13 +441,15 @@ groups_train = pd.read_csv(
 4. 不要单独删除或重新排列特征与标签中的记录。
 5. 不要使用测试集进行参数调整或优化方案选择。
 6. 如果进行交叉验证，应按照订单编号进行分组。
-7. 如果修改预处理方法，应在每个训练折内重新拟合预处理工具。
+7. 进行交叉验证时，应在每个训练折内重新拟合预处理工具。
 8. LDA 和 Logistic Regression 最终使用相同的测试样本和评价标准进行性能比较。
 9. 保留基础模型的实验结果，以便比较优化前后的性能变化。
+10. 使用相对路径读取数据，避免使用个人电脑的绝对路径。
+11. 最终提交作业前，应将项目解压到新的文件夹中，检查所有 Notebook 是否能够正常运行。
 
 ---
 
-## 7. 当前方案的局限性
+## 7. 当前方案的局限性（Limitations）
 
 - 本次分类仅针对 Completed 和 Canceled 两种状态，不代表所有订单状态的分类。
 - 当前采用随机分组划分，主要评估模型在同一历史时期内的分类能力，而不是未来订单的预测能力。
