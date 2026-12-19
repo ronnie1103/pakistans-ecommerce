@@ -49,8 +49,7 @@ Both data files are in `General_Preprocessing/`:
     ├── Task3_01_TimeSeries_Preprocessing.ipynb
     ├── Task3_02_ARIMA_Baseline.ipynb
     ├── Task3_03_Improved_Model.ipynb
-    ├── README_Task3_TimeSeries.md
-    └── requirements_task3.txt
+    └── README_Task3_TimeSeries.md
 ```
 
 ## Environment
