@@ -14,11 +14,11 @@
 | 02 | [ARIMA 基线](Task3_02_ARIMA_Baseline.ipynb) | 用 `select_orders` 按 AIC 定阶，检查残差。用 `rolling_forecast` 做滚动验证，计算点预测与区间指标。日历标签仅用于分组评分。 |
 | 03 | [SARIMAX 与两模型比较](Task3_03_Improved_Model.ipynb) | 用 `build_calendar` 构造五个日历变量，在验证期选择周结构。在同一测试期比较两个模型，用 `dm_test` 检验误差差异，分析事件日和普通日表现。 |
 
-将小组提供的 [cleaned_data.zip](cleaned_data.zip) 与三本 Notebook 放在同一目录，保留压缩格式即可。同目录若有 `cleaned_data.csv`，程序优先读取 CSV。按 [依赖清单](requirements_task3.txt) 安装软件包后，在各自的 Python 内核中依次完整运行 **01 → 02 → 03**。
+Notebook 会先在本文件夹、再到 `../General_Preprocessing/` 查找小组提供的 [cleaned_data.zip](../General_Preprocessing/cleaned_data.zip)，无需解压。同一文件夹里若有 `cleaned_data.csv`，程序优先读取 CSV。按 [依赖清单](requirements_task3.txt) 安装软件包后，在各自的 Python 内核中依次完整运行 **01 → 02 → 03**。
 
 01 会创建 `Task3_TimeSeries_output/` 并写入日序列和月度状态表。02 读取测试期之前的序列，保存 ARIMA 验证结果。03 读取前两步的文件，确定模型后再对测试期评分。下文提到的 CSV 和 JSON 文件均由上述步骤生成。
 
-在 Windows 上使用 Python 3.13.5 验证，并行进程最多 12 个。数值优化结果可能随环境略有差异。也可在上述目录运行以下命令，执行结果会写回各 Notebook。
+在 Windows 上使用 Python 3.13.5 验证，并行进程最多 12 个。数值优化结果可能随环境略有差异。也可在本文件夹（`Task3_TimeSeries/`）运行以下命令，执行结果会写回各 Notebook。
 
 ```bash
 python -m pip install -r requirements_task3.txt
