@@ -1,0 +1,16 @@
+# Task 3 (time series) - pinned environment used to execute the three notebooks.
+# Tested with Python 3.13.5 (Anaconda, Windows 11, 64-bit).
+# Install with python -m pip install -r requirements_task3.txt
+# Run notebooks 01, 02 and 03 in order. For nbconvert, use the commands in README_Task3_TimeSeries.md.
+numpy==2.1.3
+pandas==2.2.3
+scipy==1.15.3
+statsmodels==0.14.4
+matplotlib==3.10.0
+joblib==1.4.2
+# Notebook display and execution
+ipython==8.30.0
+nbformat==5.10.4
+nbconvert==7.16.6
+ipykernel==6.29.5
+jupyter_client==8.6.3
