@@ -46,9 +46,9 @@ Both data files are in `General_Preprocessing/`:
 │   ├── MLR_vs_Random_Forest.ipynb
 │   └── README_Regression_Preprocessing.md
 └── Task3_TimeSeries/
-    ├── Task3_01_TimeSeries_Preprocessing.ipynb
-    ├── Task3_02_ARIMA_Baseline.ipynb
-    └── Task3_03_SARIMAX_Improved.ipynb
+    ├── 01_TimeSeries_Preprocessing.ipynb
+    ├── 02_ARIMA_Baseline.ipynb
+    └── 03_SARIMAX_Improved.ipynb
 ```
 
 ## Environment
@@ -70,7 +70,7 @@ Every notebook reads and writes files relative to its own folder. Jupyter does t
 | 0 (optional) | `General_Preprocessing/` | Extract `Pakistan Largest Ecommerce Dataset.zip` here. | `01_General_Preprocessing` | `cleaned_data.csv`, identical to the one in `cleaned_data.zip`, so this step can be skipped. |
 | 1 | `Task1_Classification/` | After `classification_preprocessing`, extract `classification_preprocessing_output.zip` in this folder. | `classification_preprocessing` → `classification_LDA` → `Logistic_Regression/Logistic_Regression_Baseline` → `Logistic_Regression/Logistic_Regression_Improvement_Comparison` → `classification_compare` | `LDA_output/`, `Logistic_Regression/Logistic_Regression_results/`, `figures/` |
 | 2 | `Task2_Regression/` | Nothing. | `Regression_Preprocessing` → `MLR_Regression_Baseline` → `MLR_Regression` → `Random_Forest_Regression_Baseline` → `Random_Forest_Regression` → `MLR_vs_Random_Forest` | `regression_train.csv`, `regression_test.csv`, `outputs/`, `outputs_reproducible/` |
-| 3 | `Task3_TimeSeries/` | Nothing. | `Task3_01_TimeSeries_Preprocessing` → `Task3_02_ARIMA_Baseline` → `Task3_03_SARIMAX_Improved` | `Task3_TimeSeries_output/daily_series.csv` from 01 and `Task3_TimeSeries_output/forecasts_validation_ARIMA.csv` from 02. Results and figures appear in the notebooks. |
+| 3 | `Task3_TimeSeries/` | Nothing. | `01_TimeSeries_Preprocessing` → `02_ARIMA_Baseline` → `03_SARIMAX_Improved` | `Task3_TimeSeries_output/daily_series.csv` from 01 and `Task3_TimeSeries_output/forecasts_validation_ARIMA.csv` from 02. Results and figures appear in the notebooks. |
 
 The three tasks are independent of each other, so they can be run in any order once their step's preparation is done. On the test machine the whole sequence took 10 to 15 minutes; `Random_Forest_Regression` takes the longest (5 to 10 minutes).
 
