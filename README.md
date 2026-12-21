@@ -10,7 +10,7 @@ This AIT302 Statistical Learning group project uses the same transaction records
 
 ## Setup
 
-Use Python 3.12 to 3.14 and install the packages in [requirements.txt](requirements.txt) from the repository root. The file gives minimum versions; the reference environment under Reproducibility lists the exact versions in which every notebook was checked.
+Use Python 3.12 to 3.14 and install the packages in [requirements.txt](requirements.txt) from the repository root.
 
 ```bash
 python -m pip install -r requirements.txt
@@ -19,18 +19,14 @@ python -m jupyterlab
 
 ### Tested environments
 
-Each member ran their notebooks on their own computer, so the saved outputs come from different environments.
-
-| Notebooks | Environment of the saved outputs |
+| Task | Python versions |
 | --- | --- |
-| General preprocessing | Python 3.14.8, pandas 3.x |
-| Task 1: classification preprocessing and LDA | Not recorded in the notebook metadata; the preprocessing output format indicates pandas 3.x |
-| Task 1: Logistic Regression and model comparison | Python 3.13.5 (Anaconda) |
-| Task 2: regression preprocessing and Random Forest | Windows, Python 3.12.7 (Anaconda), NumPy 1.26.4, pandas 3.0.6, scikit-learn 1.6.1 |
-| Task 2: MLR and model comparison | macOS, Python 3.13.13 |
-| Task 3: all three notebooks | Windows 11, Python 3.13.5 (Anaconda), NumPy 2.1.3, pandas 2.2.3, statsmodels 0.14.4 |
+| General preprocessing | 3.14 |
+| Task 1. Classification | 3.13 |
+| Task 2. Regression | 3.12, 3.13 |
+| Task 3. Time series | 3.13 |
 
-**Reproducibility.** Every notebook was also re-run from a clean copy of this repository in one reference environment: Windows 11, Python 3.13.5 (Anaconda), NumPy 2.1.3, pandas 2.2.3, SciPy 1.15.3, scikit-learn 1.6.1, statsmodels 0.14.4, matplotlib 3.10.0 and seaborn 0.13.2. Sample counts, split dates and model rankings matched the saved outputs. Some metrics differed slightly, for example the Random Forest baseline test MAE (PKR 7,573.78 saved, 7,575.44 re-run) and the baseline LDA cross-validation ROC-AUC (0.8602 saved, 0.8601 re-run), because numerical results vary across hardware and software environments, even with fixed random seeds.
+**Reproducibility.** Results may vary slightly across computers and software versions, even with fixed random seeds.
 
 ## Data and execution order
 

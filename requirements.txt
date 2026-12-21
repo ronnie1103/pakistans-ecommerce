@@ -1,6 +1,4 @@
 # Minimum versions, tested with Python 3.12 to 3.14.
-# Group members ran the notebooks in different environments; README.md lists each one,
-# together with the reference environment in which every notebook was re-run.
 
 # Data processing and statistical modelling
 numpy>=1.26
