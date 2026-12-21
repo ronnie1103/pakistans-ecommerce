@@ -27,7 +27,9 @@ The three tasks are independent. Within each task, run the notebooks in order fr
 
 ### 1. Classification
 
-Extract `classification_preprocessing_output.zip` in `Task1_Classification/` for LDA. Keep the ZIP for Logistic Regression and the comparison notebook. To rebuild the split, see [classification preprocessing](Task1_Classification/classification_preprocessing.ipynb) and the [classification notes](Task1_Classification/readme_classification_preprocessing.md).
+Extract `classification_preprocessing_output.zip` inside `Task1_Classification/` so LDA can read the CSV files in `classification_preprocessing_output/`. Keep the ZIP in place for Logistic Regression and model comparison. Run the Logistic Regression baseline before the improvement notebook to refresh `baseline_reference.joblib`.
+
+The supplied split is ready to use. To rebuild it, run [classification preprocessing](Task1_Classification/classification_preprocessing.ipynb), move the seven CSV files into `classification_preprocessing_output/` and zip that folder again.
 
 1. [LDA](Task1_Classification/classification_LDA.ipynb)
 2. [Logistic Regression baseline](Task1_Classification/Logistic_Regression/Logistic_Regression_Baseline.ipynb) → [improvement](Task1_Classification/Logistic_Regression/Logistic_Regression_Improvement_Comparison.ipynb)
@@ -35,7 +37,7 @@ Extract `classification_preprocessing_output.zip` in `Task1_Classification/` for
 
 ### 2. Regression
 
-If preprocessing cannot find the shared data, copy `General_Preprocessing/cleaned_data.zip` into `Task2_Regression/`. See the [regression notes](Task2_Regression/README_Regression_Preprocessing.md).
+Regression preprocessing reads `General_Preprocessing/cleaned_data.zip` directly and creates the training and test sets shared by both models.
 
 1. [Regression preprocessing](Task2_Regression/Regression_Preprocessing.ipynb)
 2. [MLR baseline](Task2_Regression/MLR_Regression_Baseline.ipynb) → [improvement](Task2_Regression/MLR_Regression.ipynb)
@@ -45,3 +47,5 @@ If preprocessing cannot find the shared data, copy `General_Preprocessing/cleane
 ### 3. Time series
 
 [01 — Preprocessing](Task3_TimeSeries/01_TimeSeries_Preprocessing.ipynb) → [02 — ARIMA baseline](Task3_TimeSeries/02_ARIMA_Baseline.ipynb) → [03 — SARIMAX and comparison](Task3_TimeSeries/03_SARIMAX_Improved.ipynb)
+
+You can run 03 directly using the two CSV files in [Task3_TimeSeries_output/](Task3_TimeSeries/Task3_TimeSeries_output/). To regenerate them, run 01 for `daily_series.csv` and then 02 for `forecasts_validation_ARIMA.csv`.
